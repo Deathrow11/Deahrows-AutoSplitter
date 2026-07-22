@@ -1,6 +1,6 @@
 # Deathrow Auto Splitter
 
-A desktop app for creating auto splitters for speedrun games that don't support RAM reading. It watches a region of your screen during a run and automatically sends a split keypress (e.g. to LiveSplit) when it detects a match against reference images you capture ahead of time.
+A desktop app for creating auto splitters for speedrunning games that don't support RAM reading. It watches a region of your screen during a run and automatically sends a split keypress (e.g. to LiveSplit) when it detects a match against reference images you capture ahead of time.
 
 ## Features
 
@@ -13,15 +13,6 @@ A desktop app for creating auto splitters for speedrun games that don't support 
 ## Download
 
 Grab the latest installer from the [Releases](../../releases) page — `Deathrow Auto Splitter-Setup-x.x.x.exe`. No Python or Node.js installation required; everything needed is bundled.
-
-## Usage
-
-1. Open **Auto Splitter Creator** and create a new splitter with the number of splits your run needs.
-2. Go to **Active Splitter**, select it, and set it active.
-3. In **Capture Reference Screenshots** mode, play through the game and capture a reference for each split at the moment it should trigger.
-4. Switch to **Run Auto Splitter (Watch)** mode and hit **Start Watching** during your run — it'll fire your configured keybind each time a split is detected.
-5. Configure your split keybind and screen check rate under **Settings**.
-
 ## Building from source
 
 Requirements: Node.js, npm, and Python 3.10+ (`py` or `python` on PATH).
