@@ -1,0 +1,10 @@
+{
+    "activeSplitter": {
+        "name": "Test",
+        "path": "E:\\VSC\\DeathrowAutoSplitter\\Autosplitters\\UserCreatedAutosplitters\\Test",
+        "amountOfSplits": 3
+    },
+    "keybind": "F3",
+    "pythonPath": "py",
+    "pollInterval": 0.0001
+}

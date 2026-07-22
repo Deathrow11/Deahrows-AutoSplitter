@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <title>Deathrow's Auto Splitter</title>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="item-main" data-target="main-menu">
+        <span class="material-symbols-outlined">menu</span>
+        <span>Menu</span>
+    </div>
+    <div class="item" data-target="creator">
+        <span class="material-symbols-outlined">add_box</span>
+        <span>Auto Splitter Creator</span>
+    </div>
+    <div class="item" data-target="existing">
+        <span class="material-symbols-outlined">dataset</span>
+        <span>Existing Auto Splitters</span>
+    </div>
+    <div class="item" data-target="active-splitter">
+        <span class="material-symbols-outlined">play_circle</span>
+        <span id="sidebar-active-label">Active Splitter</span>
+    </div>
+    <div class="item" data-target="settings">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Settings</span>
+    </div>
+    <div class="item" data-target="credits">
+        <span class="material-symbols-outlined">person_pin</span>
+        <span>Credits</span>
+    </div>
+</div>
+<!-- Sections -->
+<div id="main-menu" class="section active">
+    <h1>Main Menu</h1>
+    <h2>This software allows you to create auto splitters for games that dont allow ram reading. This software will take screenshots of when the user normaly splits detect the patterns between them then will automatically split for you.</h2>
+    <h2>To get started you can either import an existing auto splitter or use the "Auto Splitter Creator" to make your own.</h2>
+    <img class="logo" src="icon.ico" alt="Placeholder Image">
+</div>
+
+<div id="creator" class="section">
+    <h1>Auto Splitter Creator</h1>
+    <button id="create-splitter-btn" type="button">Create New Auto Splitter</button> 
+    <button id="import-splitter-btn" type="button">Import Existing Auto Splitter</button>
+    <h2>Existing Auto Splitters</h2>
+    <table>
+    <thead>
+        <tr>
+            <th>Autosplitter Name</th>
+            <th>Splits</th>
+            <th>Date Created</th>
+            <th href="#">Download Auto Splitter</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Kortz Center Heist</td>
+            <td>6</td>
+            <td>0-0-0</td>
+            <td href="#">Download</td>
+        </tr>
+        <tr>
+            <td>Cluckin' Bell Farm Raid</td>
+            <td>6</td>
+            <td>0-0-0</td>
+            <td href="#">Download</td>
+        </tr>
+        <tr>
+            <td>KnoWay Out</td>
+            <td>6</td>
+            <td>0-0-0</td>
+            <td href="#">Download</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<div id="existing" class="section">
+    <h1>Existing Auto Splitters</h1>
+    <p>Existing auto splitters content goes here.</p>
+</div>
+
+<div id="active-splitter" class="section">
+    <h1>Active Splitter</h1>
+    <p>Pick which auto splitter is currently in use, then choose what you want to do with it.</p>
+
+    <div class="active-splitter-controls">
+        <select id="splitter-select"></select>
+        <button id="set-active-btn" type="button">Set Active</button>
+        <button id="refresh-splitters-btn" type="button">Refresh List</button>
+    </div>
+
+    <h2 id="active-splitter-name">No splitter selected</h2>
+
+    <div class="mode-toggle">
+        <label>
+            <input type="radio" name="splitter-mode" value="capture" id="mode-capture" checked>
+            Capture Reference Screenshots
+        </label>
+        <label>
+            <input type="radio" name="splitter-mode" value="watch" id="mode-watch">
+            Run Auto Splitter (Watch)
+        </label>
+    </div>
+
+    <div id="capture-mode-panel">
+        <p>Switch to your game, get to the exact moment a split should trigger, then capture that split's reference region. A screenshot window will open — drag a box around a stable, distinctive part of the screen.</p>
+        <div class="active-splitter-controls">
+            <label for="capture-split-select">Split:</label>
+            <select id="capture-split-select"></select>
+            <button id="capture-reference-btn" type="button">Capture Reference</button>
+        </div>
+        <p id="capture-status" class="splitter-feedback"></p>
+    </div>
+
+    <div id="watch-mode-panel" style="display:none;">
+        <p>Watches the screen and auto-triggers splits based on the reference images you've captured.</p>
+        <div class="active-splitter-controls">
+            <button id="start-watch-btn" type="button">Start Watching</button>
+            <button id="stop-watch-btn" type="button" disabled>Stop Watching</button>
+        </div>
+        <p id="watch-status" class="splitter-feedback"></p>
+    </div>
+
+    <h2>Event Log</h2>
+    <div id="event-log" class="event-log"></div>
+</div>
+
+<div id="credits" class="section">
+    <h1>Credits</h1>
+    <p>Programer: Deathrow</p>
+    <p>YouTube Channel: @BD_Deathrow</p>
+    <p>Discord: dea1hrow</p>
+</div>
+
+<div id="settings" class="section">
+    <h1>Settings</h1>
+        <div class="color-settings">
+            <button><span class="material-symbols-outlined">dark_mode</span>Enable Dark Mode</button>
+            <button><span class="material-symbols-outlined">light_mode</span>Enable Light Mode</button>
+        </div>
+
+        <h2>Split Keybind</h2>
+        <p>This key is sent system-wide (e.g. to LiveSplit) whenever a split is detected. Examples: F1, A, Numpad1, Space.</p>
+        <input type="text" id="input_split_keybind" placeholder="e.g. F1" maxlength="10">
+        <button id="save-keybind-btn" type="button">Save Keybind</button>
+        <p id="keybind-feedback" class="splitter-feedback"></p>
+
+        <h2>Python Command</h2>
+        <p id="python-path-help">The command used to run Python on your system. If watching fails with "python not found," try "py" or "python3" instead.</p>
+        <input type="text" id="input_python_path" placeholder="e.g. python, py, python3">
+        <button id="save-python-path-btn" type="button">Save Python Command</button>
+        <p id="python-path-feedback" class="splitter-feedback"></p>
+
+        <h2>Screen Check Rate</h2>
+        <p>How often the watcher checks the screen, in seconds. Lower = checks more often per second (e.g. 0.1 = 10 checks/sec), but uses more CPU. Default: 0.25 (4 checks/sec).</p>
+        <input type="number" id="input_poll_interval" placeholder="0.25" step="0.05" min="0.05">
+        <button id="save-poll-interval-btn" type="button">Save Check Rate</button>
+        <p id="poll-interval-feedback" class="splitter-feedback"></p>
+</div>
+
+<div id="splitter-modal-overlay" class="modal-overlay">
+    <div class="create-splitter">
+        <button id="close-splitter-modal" class="modal-close" type="button" aria-label="Close">&times;</button>
+        <h2>Create New Auto Splitter</h2>
+        <input type="text" id="input_splitter_name" placeholder="Enter splitter name">
+        <input type="number" id="input_number_splits" placeholder="Enter number of splits">
+        <button id="submit-splitter-btn" type="button">Create New Auto Splitter</button>
+        <p id="splitter-feedback" class="splitter-feedback"></p>
+    </div>
+</div>
+
+<script src="renderer.js"></script>
+
+</body>
+
+</html>

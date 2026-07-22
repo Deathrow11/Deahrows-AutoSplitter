@@ -1,0 +1,67 @@
+{
+  "name": "deathrowautosplitter",
+  "version": "1.0.0",
+  "main": "main.js",
+  "description": "A dynamic auto splitter for any game.",
+  "author": "Deathrow",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "build:python": "powershell -ExecutionPolicy Bypass -File scripts/build_python.ps1",
+    "dist": "electron-builder --win",
+    "dist:full": "npm run build:python && npm run dist"
+  },
+  "devDependencies": {
+    "electron": "^41.7.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.deathrow.autosplitter",
+    "productName": "Deathrow Auto Splitter",
+    "copyright": "Copyright © Deathrow",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "icon.ico",
+      "Autosplitters/PremadeAutosplitters/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "extraResources": [
+      {
+        "from": "dist/python-bin",
+        "to": "python-bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Deathrow Auto Splitter"
+    }
+  }
+}

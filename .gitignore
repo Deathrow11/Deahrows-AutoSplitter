@@ -1,0 +1,9 @@
+build/
+build2/
+python-bin/
+dist/
+dist2/
+release/
+__pycache__/
+*.py[cod]
+.python-bin/
