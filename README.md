@@ -33,3 +33,9 @@ This builds the bundled Python executables (via PyInstaller) and packages the El
 ## License
 
 ISC
+## Images 
+<img width="1279" height="719" alt="image" src="https://github.com/user-attachments/assets/faab005f-1588-4043-ae34-d1b7bee87ede" />
+<img width="1279" height="719" alt="image" src="https://github.com/user-attachments/assets/87d79985-e35c-4818-887a-7bbbb04ff671" />
+<img width="1279" height="719" alt="image" src="https://github.com/user-attachments/assets/2feb600c-c95b-4002-9478-cc1ba982bfb0" />
+
+
